@@ -143,6 +143,13 @@
         // Look up this person in the "users" collection to see if they're an admin
         const userDoc = await db.collection('users').doc(cred.user.uid).get();
 
+        // They can log in but nobody set up their user document yet
+        if (!userDoc.exists) {
+          showError('This account has no role set up. Contact the IT department.');
+          await auth.signOut();
+          return;
+        }
+
         // Admins go to the tracker, everyone else goes to their status page
         if (userDoc.data().role === 'admin') {
           window.location.href = 'equipment-tracker.html';
