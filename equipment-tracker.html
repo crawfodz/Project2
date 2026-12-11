@@ -597,14 +597,14 @@
     // Log out and go back to the login page
     logoutBtn.addEventListener('click', async function() {
       await auth.signOut();
-      window.location.href = 'login.html';
+      window.location.href = 'index.html';
     });
 
     // This page is only for admins, so check to make sure someone didn't try to bypass by loading the tracker direclty
     auth.onAuthStateChanged(async function(user) {
       // If no one is logged in it sends them to the login page
       if (user === null) {
-        window.location.href = 'login.html';
+        window.location.href = 'index.html';
         return;
       }
 
